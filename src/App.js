@@ -1,12 +1,10 @@
 import logo from './logo.svg';
 import './App.css';
-import { useState } from 'react';
+import { useContext, useState } from 'react';
+import { ThemeContext } from './themeprovider';
 
 function App() {
-  const [dark, setDark] = useState(true)
-  const toggle = ()=>{
-    setDark(!dark)
-  }
+  const {dark, toggle} = useContext(ThemeContext)
   return (
     <div className={dark ? "App" : 'light'}>
      <input type='checkbox' onClick={toggle}/>
@@ -15,3 +13,5 @@ function App() {
 }
 
 export default App;
+
+// step 4 : use the context rather logic from themeprovider 
